@@ -11,6 +11,7 @@ import CopenVisualizationV2Page from "./pages/CopenVisualizationV2Page";
 import FormulasPage from "./pages/FormulasPage";
 import MorphicFieldPage from "./pages/MorphicFieldPage";
 import SessionRecoveryPage from "./pages/SessionRecoveryPage";
+import ResonanceDatabasesPage from "./pages/ResonanceDatabasesPage";
 import AuthPage from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/formulas" element={<ProtectedRoute><FormulasPage /></ProtectedRoute>} />
           <Route path="/morphic-field" element={<ProtectedRoute><MorphicFieldPage /></ProtectedRoute>} />
           <Route path="/session-recovery" element={<ProtectedRoute><SessionRecoveryPage /></ProtectedRoute>} />
+          <Route path="/resonanz-datenbanken" element={<ProtectedRoute><ResonanceDatabasesPage /></ProtectedRoute>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

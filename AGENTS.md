@@ -4,3 +4,5 @@
 - Derive the Bohm phase from client data and pass measured hardware metrics explicitly, so identical inputs produce identical results and every stored calculation remains auditable.
 - Store client-field calculations in `morphic_field_calculations`; do not add Bohm values to running sessions, because sessions consume analysis results rather than own the calculation.
 - Route all calculation-history reads and writes through `src/utils/bohmCalculationHistory.ts` and render them with `BohmCalculationCard`, so owner filtering, serialization and displayed values stay consistent across the client record and session dashboard.
+- Keep the researched topic groups and source/licensing metadata in `src/utils/resonanceResearchCatalog.ts`; do not import external terminology until the exact release and its license have been reviewed, and keep factual terminology separate from traditional or radionic interpretations.
+- Read the word-list overview through `get_word_database_inventory`, which returns owner-scoped counts without transferring every word entry; use the full `word_databases.entries` payload only where the actual entries are needed.

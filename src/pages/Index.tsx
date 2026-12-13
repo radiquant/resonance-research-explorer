@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, BookOpen, Waves, Zap, Dna, Sparkles, Heart, Brain, Calculator, FileText, Upload, Microscope, Globe, ShieldCheck, Activity, Cpu, Atom, Network, Clock } from "lucide-react";
+import { Search, BookOpen, Waves, Zap, Dna, Sparkles, Heart, Brain, Calculator, FileText, Upload, Microscope, Globe, ShieldCheck, Activity, Cpu, Atom, Network, Clock, LibraryBig } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import RadionikGeneral from "@/components/theories/RadionikGeneral";
 import RadionikCopen from "@/components/theories/RadionikCopen";
@@ -140,6 +140,14 @@ const Index = () => {
       icon: Upload,
       isRoute: true,
       route: "/import"
+    },
+    {
+      id: "resonance-databases",
+      title: "Resonanz-Datenbanken & freie Quellen",
+      description: "Themengruppen, rechtlich geprüfte Online-Quellen und Ihr vollständiger Wortlisten-Bestand",
+      icon: LibraryBig,
+      isRoute: true,
+      route: "/resonanz-datenbanken"
     },
     {
       id: "copen-algorithm",

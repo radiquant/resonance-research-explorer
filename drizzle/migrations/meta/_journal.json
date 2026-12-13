@@ -8,6 +8,20 @@
       "when": 1797175727364,
       "tag": "0000_enable_bohm_calculation_history",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797177395125,
+      "tag": "0001_word_database_inventory_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797177498650,
+      "tag": "0002_restrict_word_database_inventory_anon",
+      "breakpoints": true
     }
   ]
 }

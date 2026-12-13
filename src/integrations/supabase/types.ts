@@ -718,6 +718,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_word_database_inventory: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          entry_count: number
+          id: string
+          name: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

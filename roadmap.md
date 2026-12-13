@@ -1,7 +1,7 @@
 # Aktuelle Aufgaben
 
-- [x] Bohm-Faktor stetig normieren und Phase reproduzierbar aus Klientendaten ableiten
-- [x] Hardware-Messwerte in die Kohärenz einbeziehen und nachvollziehbar speichern
-- [x] Bohm-Berechnungen in Klientenakte und Session-Fenster anzeigen
-- [x] UI einheitlich als „Bohm-inspiriertes Modell“ kennzeichnen
-- [x] Algorithmus-Tests, Build-Prüfung und Browser-Prüfung durchführen
+- [x] Vorhandene integrierte Systeme und eigene Wortlisten vollständig erfassen
+- [x] Fachlich getrennte Themengruppen für künftige Resonanzdatenbanken definieren
+- [x] Hochwertige Online-Quellen und deren Nutzungsrechte recherchieren
+- [x] Alle Themen, Quellen und Bestände unter `/resonanz-datenbanken` bündeln
+- [x] Neuen Bereich im Build und in der laufenden Vorschau prüfen
