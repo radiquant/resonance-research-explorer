@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "13.0.5"
   }
   public: {
     Tables: {
@@ -43,6 +43,7 @@ export type Database = {
           user_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           analysis_timestamp?: string
           copen_rate: string
@@ -130,6 +131,7 @@ export type Database = {
           user_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           analysis_timestamp?: string
           copen_rate: string
@@ -207,6 +209,7 @@ export type Database = {
           user_id: string | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           copen_rate?: string | null
@@ -277,6 +280,7 @@ export type Database = {
           user_id: string | null
           word: string
         }
+        ComputedFields: never
         Insert: {
           batch_id?: string | null
           completed_at?: string | null
@@ -332,17 +336,18 @@ export type Database = {
           id: string
           name: string
           patient_id: string
-          sessions: Json
+          sessions: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
           name: string
           patient_id: string
-          sessions: Json
+          sessions: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -352,7 +357,7 @@ export type Database = {
           id?: string
           name?: string
           patient_id?: string
-          sessions?: Json
+          sessions?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -365,17 +370,18 @@ export type Database = {
           id: string
           name: string
           patient_id: string
-          sessions: Json
+          sessions: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
           id?: string
           name: string
           patient_id: string
-          sessions: Json
+          sessions: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
@@ -385,7 +391,7 @@ export type Database = {
           id?: string
           name?: string
           patient_id?: string
-          sessions?: Json
+          sessions?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -409,6 +415,7 @@ export type Database = {
           tcm_analysis: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bohm_integration?: Json | null
           client_name: string
@@ -472,6 +479,7 @@ export type Database = {
           user_id: string
           word: string
         }
+        ComputedFields: never
         Insert: {
           batch_id?: string | null
           coherence?: number | null
@@ -539,6 +547,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           birth_date: string
           birth_place: string
@@ -580,6 +589,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           birth_date: string
           birth_place: string
@@ -617,6 +627,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -640,6 +651,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entries: string[]
@@ -666,12 +678,13 @@ export type Database = {
           created_at: string
           id: string
           patient_id: string
-          results: Json
+          results: NonNullable<Json>
           top_items: Json | null
           total_words: number
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           average_resonance?: number | null
           client_name: string
@@ -679,7 +692,7 @@ export type Database = {
           created_at?: string
           id?: string
           patient_id: string
-          results: Json
+          results: NonNullable<Json>
           top_items?: Json | null
           total_words?: number
           updated_at?: string
@@ -692,7 +705,7 @@ export type Database = {
           created_at?: string
           id?: string
           patient_id?: string
-          results?: Json
+          results?: NonNullable<Json>
           top_items?: Json | null
           total_words?: number
           updated_at?: string
