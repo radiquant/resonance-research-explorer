@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +10,8 @@ import { useNavigate } from 'react-router-dom';
 import { format, formatDistanceToNow } from 'date-fns';
 import { de } from 'date-fns/locale';
 import { toast } from 'sonner';
+import BohmCalculationCard from './BohmCalculationCard';
+import { loadLatestBohmCalculation } from '@/utils/bohmCalculationHistory';
 
 interface ActiveSession {
   id: string;
@@ -57,6 +60,13 @@ const SessionRecoveryDashboard: React.FC<SessionRecoveryDashboardProps> = ({
   const [patients, setPatients] = useState<Record<string, PatientInfo>>({});
   const [loading, setLoading] = useState(true);
   const [dismissed, setDismissed] = useState(false);
+  const includesMorphicField = sourceModuleFilter === 'morphic_field' ||
+    (Array.isArray(sourceModuleFilter) && sourceModuleFilter.includes('morphic_field'));
+  const { data: latestBohmCalculation } = useQuery({
+    queryKey: ['bohm-calculation', patientFilter],
+    queryFn: () => loadLatestBohmCalculation(patientFilter!),
+    enabled: Boolean(patientFilter && includesMorphicField)
+  });
 
   useEffect(() => {
     loadActiveSessions();
@@ -433,6 +443,14 @@ const SessionRecoveryDashboard: React.FC<SessionRecoveryDashboardProps> = ({
               </span>
             </div>
           </>
+        )}
+
+        {latestBohmCalculation && (
+          <BohmCalculationCard
+            calculation={latestBohmCalculation}
+            title="Letzte Bohm-Berechnung des Klienten"
+            compact
+          />
         )}
       </CardContent>
     </Card>

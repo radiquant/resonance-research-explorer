@@ -1,0 +1,6 @@
+# Technical Decisions
+
+- Keep the Bohm-inspired calculation in `src/utils/clientFieldAlgorithms.ts`; the UI must call it a model inspired by Bohm, not an original physical implementation, because it combines project-specific interpretations.
+- Derive the Bohm phase from client data and pass measured hardware metrics explicitly, so identical inputs produce identical results and every stored calculation remains auditable.
+- Store client-field calculations in `morphic_field_calculations`; do not add Bohm values to running sessions, because sessions consume analysis results rather than own the calculation.
+- Route all calculation-history reads and writes through `src/utils/bohmCalculationHistory.ts` and render them with `BohmCalculationCard`, so owner filtering, serialization and displayed values stay consistent across the client record and session dashboard.

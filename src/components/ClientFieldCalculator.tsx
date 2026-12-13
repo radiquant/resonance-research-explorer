@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -24,6 +25,8 @@ import {
   type RecommendationResult 
 } from '@/utils/databaseRecommendationEngine';
 import WordEnergyTester from './WordEnergyTester';
+import BohmCalculationCard from './BohmCalculationCard';
+import { loadLatestBohmCalculation, saveBohmCalculation } from '@/utils/bohmCalculationHistory';
 
 const PLANET_LABELS: Record<Planet, string> = {
   sonne: '☀️ Sonne',
@@ -145,7 +148,7 @@ const PARAMETER_KOMBINATIONEN: ParameterKombination[] = [
     akkuranz: 97,
     effektivität: 95,
     authentizität: 98,
-    beschreibung: 'Maximum: Alle Parameter - Höchste Präzision (Bohm-Optimal)'
+    beschreibung: 'Maximum: Alle Parameter des Bohm-inspirierten Modells'
   }
 ];
 
@@ -155,6 +158,7 @@ interface ClientFieldCalculatorProps {
 
 const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatientChange }) => {
   const { toast } = useToast();
+  const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
   const [nachname, setNachname] = useState('');
@@ -186,6 +190,19 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
   const [selectedPatientId, setSelectedPatientId] = useState<string>('');
   const [isLoadingPatients, setIsLoadingPatients] = useState(false);
   const [isSavingToPatient, setIsSavingToPatient] = useState(false);
+
+  const { data: latestBohmCalculation } = useQuery({
+    queryKey: ['bohm-calculation', selectedPatientId],
+    queryFn: () => loadLatestBohmCalculation(selectedPatientId),
+    enabled: Boolean(selectedPatientId)
+  });
+
+  const saveBohmCalculationMutation = useMutation({
+    mutationFn: saveBohmCalculation,
+    onSuccess: (saved, variables) => {
+      queryClient.setQueryData(['bohm-calculation', variables.patientId], saved);
+    }
+  });
 
   // Load patients on mount
   useEffect(() => {
@@ -457,9 +474,23 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
       };
 
       const feldErgebnis = await berechneKlientenFeld(klient);
+      await saveBohmCalculationMutation.mutateAsync({
+        result: feldErgebnis,
+        patientId: selectedPatientId || null,
+        clientName: `${vornamen} ${nachname}`.trim()
+      });
       setResult(feldErgebnis);
-    } catch (error) {
+      toast({
+        title: 'Berechnung gespeichert',
+        description: 'Die Bohm-Werte und der Hardware-Snapshot wurden in der Klientenakte abgelegt.'
+      });
+    } catch (error: any) {
       console.error('Fehler bei Klienten-Feldberechnung:', error);
+      toast({
+        title: 'Berechnung konnte nicht gespeichert werden',
+        description: error?.message || 'Bitte versuchen Sie es erneut.',
+        variant: 'destructive'
+      });
     } finally {
       setIsCalculating(false);
     }
@@ -515,7 +546,7 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
             Klienten-Feldalgorithmus
           </CardTitle>
           <CardDescription>
-            Personalisierte Morphische Feldberechnung mit Bohm-Integration & TCM
+            Personalisierte Morphische Feldberechnung mit Bohm-inspiriertem Modell & TCM
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
@@ -625,7 +656,7 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
                       </TooltipTrigger>
                       <TooltipContent>
                         <p className="max-w-xs text-xs">
-                          Nachvollziehbarkeit und Reproduzierbarkeit der Berechnung nach Bohm'scher Ordnung
+                          Nachvollziehbarkeit und Reproduzierbarkeit des Bohm-inspirierten Modells bei gleichen Eingangswerten
                         </p>
                       </TooltipContent>
                     </Tooltip>
@@ -644,7 +675,7 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
                   Parameter-Kombinations-Matrix
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Geschätzte Qualitätswerte basierend auf Bohm'scher Ordnung & TCM-Integration
+                  Geschätzte Qualitätswerte des Bohm-inspirierten Modells mit TCM-Integration
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -706,8 +737,8 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
                   </table>
                 </div>
                 <p className="text-xs text-muted-foreground mt-3 italic">
-                  * Werte basieren auf theoretischen Modellen der holographischen Ordnung (David Bohm) 
-                  und morphischen Feldtheorie (Rupert Sheldrake). Höhere Werte bei mehr Parametern 
+                  * Werte basieren auf einem projektspezifischen, von David Bohm inspirierten Modell
+                  und morphischer Feldtheorie (Rupert Sheldrake), nicht auf einer originalgetreuen physikalischen Implementierung. Höhere Werte bei mehr Parametern
                   durch erhöhte Feldkohärenz und präzisere Resonanzidentifikation.
                 </p>
               </CardContent>
@@ -920,8 +951,15 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
           </div>
 
           <Button onClick={handleCalculate} disabled={!nachname || !vornamen || !geburtsdatum || !geburtsort || isCalculating} className="w-full" size="lg">
-            {isCalculating ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Berechne...</> : <><Sparkles className="w-4 h-4 mr-2" />Klienten-Feld Berechnen</>}
+            {isCalculating ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Berechne & speichere...</> : <><Sparkles className="w-4 h-4 mr-2" />Klienten-Feld Berechnen</>}
           </Button>
+
+          {selectedPatientId && latestBohmCalculation && (
+            <BohmCalculationCard
+              calculation={latestBohmCalculation}
+              title="Bohm-Werte in der Klientenakte"
+            />
+          )}
 
           {result && (
             <div className="space-y-4 pt-6 border-t">
@@ -1009,12 +1047,21 @@ const ClientFieldCalculator: React.FC<ClientFieldCalculatorProps> = ({ onPatient
               </Card>
 
               <Card>
-                <CardHeader><CardTitle className="text-sm">Bohm'sche Ordnung</CardTitle></CardHeader>
+                <CardHeader>
+                  <CardTitle className="text-sm">Bohm-inspirierte Ordnung</CardTitle>
+                  <CardDescription className="text-xs">
+                    Projektspezifisches Modell; keine originalgetreue Implementierung von Bohms physikalischem Werk.
+                  </CardDescription>
+                </CardHeader>
                 <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
                   <div><span className="text-muted-foreground">Kohärenz:</span><br/>{(result.bohmIntegration.holomovement.kohärenz * 100).toFixed(1)}%</div>
+                  <div><span className="text-muted-foreground">Basiskohärenz:</span><br/>{(result.bohmIntegration.holomovement.basisKohärenz * 100).toFixed(1)}%</div>
                   <div><span className="text-muted-foreground">Ahnenfeld:</span><br/>{formatNumber(result.bohmIntegration.impliziteOrdnung.ahnenfeld)}</div>
                   <div><span className="text-muted-foreground">Seelenplan:</span><br/>{formatNumber(result.bohmIntegration.impliziteOrdnung.seelenplan)}</div>
                   <div><span className="text-muted-foreground">Harmonisierung:</span><br/>{(result.bohmIntegration.expliziteOrdnung.harmonisierungsbedarf * 100).toFixed(1)}%</div>
+                  <div><span className="text-muted-foreground">Reproduzierbare Phase:</span><br/>{formatNumber(result.bohmIntegration.holomovement.phase)}</div>
+                  <div><span className="text-muted-foreground">Hardware-Einfluss:</span><br/>{(result.bohmIntegration.holomovement.hardwareModulation * 100).toFixed(1)}%</div>
+                  <div><span className="text-muted-foreground">Hardware-Score:</span><br/>{result.bohmIntegration.hardware ? (result.bohmIntegration.hardware.combinedScore * 100).toFixed(1) : '0.0'}%</div>
                 </CardContent>
               </Card>
 

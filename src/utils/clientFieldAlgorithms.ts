@@ -4,6 +4,7 @@
  */
 
 import { calculateCopenRate } from './copenRateGenerator';
+import { collectHardwareMetrics, type HardwareMetrics } from './hardwareAlgorithms';
 import { 
   calculateMorphicField, 
   generateDefaultQuantumStates,
@@ -50,12 +51,15 @@ export interface BohmIntegration {
     rate: number;
     phase: number;
     kohärenz: number;
+    basisKohärenz: number;
+    hardwareModulation: number;
   };
   expliziteOrdnung: {
     symptome: string[];
     resonanzpunkte: number[];
     harmonisierungsbedarf: number;
   };
+  hardware?: HardwareMetrics;
   gesamtFaktor: number;
 }
 
@@ -240,30 +244,46 @@ function berechneGeoFaktor(ort: string): number {
 
 export function berechneBohmIntegration(
   signatur: PersönlicheSignatur,
-  klient: KlientenDaten
+  klient: KlientenDaten,
+  hardware?: HardwareMetrics
 ): BohmIntegration {
-  // Implizite Ordnung
+  // Bohm-inspirierte, projektspezifische Interpretation der impliziten Ordnung.
   const ahnenfeld = signatur.nachnameRate / 1e10;
   const karmischePotenziale = signatur.zeitFaktor * 0.8 + 0.2;
   const ortsbindung = signatur.geoFaktor;
   const seelenplan = signatur.vornamenMittel / 1e10;
-  
-  // Holomovement
-  const currentTime = Date.now();
-  const rate = 7.83; // Schumann-Resonanz
-  const phase = (currentTime % (2 * Math.PI * 1000)) / 1000;
-  const kohärenz = 1 / (1 + Math.abs(ahnenfeld - seelenplan) * 10);
-  
+
+  // Reproduzierbare Phase aus Geburtsdatum, Geburtszeit und Geburtsort.
+  // Die aktuelle Systemzeit darf hier nicht eingehen.
+  const rate = 7.83;
+  const geburtsStunde = klient.geburtsdatum.getHours() +
+    klient.geburtsdatum.getMinutes() / 60 +
+    klient.geburtsdatum.getSeconds() / 3600;
+  const jahresPhase = ((getDayOfYear(klient.geburtsdatum) - 1) + geburtsStunde / 24) / 365;
+  const phase = (2 * Math.PI * (jahresPhase + signatur.geoFaktor)) % (2 * Math.PI);
+
+  const basisKohärenz = 1 / (1 + Math.abs(ahnenfeld - seelenplan) * 10);
+  // Hardware variiert die Basiskohärenz kontrolliert um höchstens ±10 %.
+  const hardwareModulation = hardware ? (hardware.combinedScore - 0.5) * 0.2 : 0;
+  const kohärenz = Math.max(0, Math.min(1, basisKohärenz * (1 + hardwareModulation)));
+
   // Explizite Ordnung
   const resonanzpunkte = signatur.copenSequenz.map(r => r % 1000);
   const harmonisierungsbedarf = 1 - kohärenz;
-  
-  // Gesamt-Faktor: (Ψ_impl^0.618 × Ψ_expl^0.382) × cos(ωt)
-  const psi_impl = ahnenfeld * karmischePotenziale * ortsbindung;
-  const psi_expl = seelenplan * signatur.zeitFaktor;
-  const gesamtFaktor = Math.pow(psi_impl, 0.618) * Math.pow(psi_expl, 0.382) * 
-                       Math.cos(rate * phase) * 1e5;
-  
+
+  const psi_impl = Math.max(Number.EPSILON, ahnenfeld * karmischePotenziale * ortsbindung);
+  const psi_expl = Math.max(Number.EPSILON, seelenplan * signatur.zeitFaktor);
+  const feldAmplitude = Math.pow(psi_impl, 0.618) * Math.pow(psi_expl, 0.382);
+
+  // Stetige logistische Normierung um 10^-2 statt der früheren Skalierung mit 10^5.
+  // Dadurch bleibt der Faktor abgestuft; 0,1–10 ist nur noch der Sicherheitsrahmen.
+  const logAmplitude = Math.log10(Math.max(feldAmplitude, 1e-12));
+  const normierteAmplitude = 1 / (1 + Math.exp(-(logAmplitude + 2)));
+  const basisFaktor = 0.1 * Math.pow(100, normierteAmplitude);
+  const phasenFaktor = 0.9 + 0.1 * ((Math.cos(rate * phase) + 1) / 2);
+  const kohärenzFaktor = 0.9 + 0.1 * kohärenz;
+  const gesamtFaktor = basisFaktor * phasenFaktor * kohärenzFaktor;
+
   return {
     impliziteOrdnung: {
       ahnenfeld,
@@ -274,13 +294,16 @@ export function berechneBohmIntegration(
     holomovement: {
       rate,
       phase,
-      kohärenz
+      kohärenz,
+      basisKohärenz,
+      hardwareModulation
     },
     expliziteOrdnung: {
       symptome: [],
       resonanzpunkte,
       harmonisierungsbedarf
     },
+    hardware: hardware ? { ...hardware } : undefined,
     gesamtFaktor: Math.max(0.1, Math.min(10, gesamtFaktor))
   };
 }
@@ -376,8 +399,9 @@ export async function berechneKlientenFeld(
   // 1. Persönliche Signatur
   const persönlicheSignatur = berechnePersönlicheSignatur(klient);
   
-  // 2. Bohm-Integration
-  const bohmIntegration = berechneBohmIntegration(persönlicheSignatur, klient);
+  // 2. Bohm-inspirierte Integration mit einem gemeinsamen Hardware-Snapshot
+  const hardwareMetrics = await collectHardwareMetrics();
+  const bohmIntegration = berechneBohmIntegration(persönlicheSignatur, klient, hardwareMetrics);
   
   // 3. TCM-Analyse
   const tcmAnalyse = berechneTCMAnalyse(klient);
@@ -391,7 +415,8 @@ export async function berechneKlientenFeld(
     numericalSequence: persönlicheSignatur.copenSequenz,
     geometricForm: verwendeteGeometrie,
     intention,
-    useHardwareModulation: true
+    useHardwareModulation: true,
+    hardwareMetrics
   });
   
   // 6. Klienten-Wellenfunktion

@@ -56,6 +56,7 @@ export interface MorphicFieldConfig {
   intention: IntentionType;
   time?: number;                // Time parameter (default: Date.now())
   useHardwareModulation?: boolean;
+  hardwareMetrics?: HardwareMetrics; // Gemeinsamer Snapshot für nachvollziehbare Berechnungen
 }
 
 /**
@@ -246,7 +247,7 @@ export async function calculateMorphicField(
   // Phase 5: Hardware Modulation (optional)
   let hardwareFactor = 1.0;
   if (config.useHardwareModulation) {
-    const metrics = await collectHardwareMetrics();
+    const metrics = config.hardwareMetrics ?? await collectHardwareMetrics();
     hardwareFactor = 1 + (metrics.combinedScore / 100);
   }
   
