@@ -620,6 +620,61 @@ export type Database = {
         }
         Relationships: []
       }
+      source_license_reviews: {
+        Row: {
+          ai_summary: string
+          ai_verdict: string
+          created_at: string
+          gdpr_relevant: boolean
+          id: string
+          manual_note: string | null
+          manual_status: string
+          model: string
+          requirements: NonNullable<Json>
+          risks: NonNullable<Json>
+          source_id: string
+          source_name: string
+          source_url: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_summary: string
+          ai_verdict: string
+          created_at?: string
+          gdpr_relevant?: boolean
+          id?: string
+          manual_note?: string | null
+          manual_status?: string
+          model: string
+          requirements?: NonNullable<Json>
+          risks?: NonNullable<Json>
+          source_id: string
+          source_name: string
+          source_url: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          ai_summary?: string
+          ai_verdict?: string
+          created_at?: string
+          gdpr_relevant?: boolean
+          id?: string
+          manual_note?: string | null
+          manual_status?: string
+          model?: string
+          requirements?: NonNullable<Json>
+          risks?: NonNullable<Json>
+          source_id?: string
+          source_name?: string
+          source_url?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

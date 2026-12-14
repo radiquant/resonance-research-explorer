@@ -25,6 +25,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import LicenseGuardPanel from '@/components/LicenseGuardPanel';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { ANATOMY_DATABASES, getEntriesForDatabase } from '@/utils/anatomyDatabases';
@@ -244,10 +245,11 @@ const ResonanceDatabasesPage = () => {
           className="space-y-6"
         >
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <TabsList className="grid h-auto w-full grid-cols-3 lg:w-auto">
+            <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4 lg:w-auto">
               <TabsTrigger value="themen" className="gap-2"><Layers3 className="h-4 w-4" />Themengruppen</TabsTrigger>
               <TabsTrigger value="quellen" className="gap-2"><ShieldCheck className="h-4 w-4" />Quellen</TabsTrigger>
               <TabsTrigger value="bestand" className="gap-2"><Database className="h-4 w-4" />Ihr Bestand</TabsTrigger>
+              <TabsTrigger value="guard" className="gap-2"><ShieldCheck className="h-4 w-4" />Lizenz-Guard</TabsTrigger>
             </TabsList>
             <div className="relative w-full lg:max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -277,6 +279,9 @@ const ResonanceDatabasesPage = () => {
                         <div className="rounded-lg bg-primary/10 p-2.5 text-primary"><Icon className="h-5 w-5" /></div>
                         <div>
                           <CardTitle className="text-xl">{group.title}</CardTitle>
+                          {(group.referenceOnly || group.suggested) && (
+                            <Badge variant={group.referenceOnly ? 'destructive' : 'outline'} className="mt-1">{group.referenceOnly ? 'Nur Referenz – keine Inhalte übernommen' : 'Vorschlag'}</Badge>
+                          )}
                           <CardDescription className="mt-2 leading-relaxed">{group.description}</CardDescription>
                         </div>
                       </div>
@@ -315,6 +320,10 @@ const ResonanceDatabasesPage = () => {
                 ))}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="guard">
+            <LicenseGuardPanel />
           </TabsContent>
 
           <TabsContent value="quellen" className="space-y-5">
