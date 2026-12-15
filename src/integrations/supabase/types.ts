@@ -700,6 +700,8 @@ export type Database = {
       word_databases: {
         Row: {
           created_at: string
+          encyclopedia_excluded: boolean
+          encyclopedia_exclusion_reason: string | null
           entries: string[]
           id: string
           name: string
@@ -709,6 +711,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          encyclopedia_excluded?: boolean
+          encyclopedia_exclusion_reason?: string | null
           entries: string[]
           id?: string
           name: string
@@ -717,6 +721,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          encyclopedia_excluded?: boolean
+          encyclopedia_exclusion_reason?: string | null
           entries?: string[]
           id?: string
           name?: string

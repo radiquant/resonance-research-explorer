@@ -26,7 +26,7 @@ export interface ResonanceTopicGroup {
   suggested?: boolean;
 }
 
-export const RESEARCH_REVIEW_DATE = '13.12.2026';
+export const RESEARCH_REVIEW_DATE = '15.12.2026';
 
 export const RESONANCE_TOPIC_GROUPS: ResonanceTopicGroup[] = [
   {
@@ -51,7 +51,7 @@ export const RESONANCE_TOPIC_GROUPS: ResonanceTopicGroup[] = [
     description: 'Botanisch gesicherte Arzneipflanzen mit klarer Trennung von Droge, Pflanzenteil, Zubereitung und Inhaltsstoff.',
     subareas: ['Wissenschaftliche Namen', 'Synonyme und Volksnamen', 'Pflanzenteile und Drogen', 'Extrakte und Zubereitungen', 'Inhaltsstoffe'],
     semanticRule: 'Pflanzenart, Droge und Zubereitung sind verschiedene Begriffe; traditionelle und behördliche Aussagen getrennt ausweisen.',
-    sourceIds: ['wfo', 'nccih', 'ema-hmpc', 'pubchem'],
+    sourceIds: ['wfo', 'nccih', 'pubchem'],
   },
   {
     id: 'homoeopathie',
@@ -67,7 +67,7 @@ export const RESONANCE_TOPIC_GROUPS: ResonanceTopicGroup[] = [
     description: 'Bach-Blüten, Blütenessenzen, Schüssler-Salze sowie traditionelle Essenzsysteme mit sauberer Begriffsabgrenzung.',
     subareas: ['Bach-Blüten', 'Blütenessenzen', 'Schüssler-Salze', 'Mineralessenzen', 'Traditionelle emotionale Zuordnungen'],
     semanticRule: 'Essenz, ätherisches Öl, Tinktur, Extrakt und Ausgangspflanze sind nicht austauschbar; Zuschreibungen als traditionell markieren.',
-    sourceIds: ['wfo', 'nccih', 'bach-centre', 'wikidata'],
+    sourceIds: ['wfo', 'nccih', 'wikidata'],
   },
   {
     id: 'mineralien',
@@ -171,7 +171,7 @@ export const RESONANCE_TOPIC_GROUPS: ResonanceTopicGroup[] = [
     description: 'Ausscheidungsorgane, Ausleitungsverfahren und eingesetzte Stoffe als neutrale Begriffe.',
     subareas: ['Ausscheidungsorgane', 'Leber- und Nierenstoffwechsel', 'Ausleitungsverfahren', 'Bindemittel und Chelatoren', 'Drainagemittel'],
     semanticRule: 'Physiologische Entgiftung von naturheilkundlichen Ausleitungskonzepten trennen; keine Wirkversprechen speichern.',
-    sourceIds: ['gene-ontology', 'chebi', 'mesh', 'ema-hmpc'],
+    sourceIds: ['gene-ontology', 'chebi', 'mesh'],
   },
   {
     id: 'toxische-belastungen',
@@ -227,7 +227,7 @@ export const RESONANCE_TOPIC_GROUPS: ResonanceTopicGroup[] = [
     description: 'Allergene, Allergenquellen und Kreuzreaktionen mit offizieller Nomenklatur.',
     subareas: ['Pollen', 'Nahrungsmittelallergene', 'Tierallergene', 'Schimmelpilzallergene', 'Kreuzreaktionen'],
     semanticRule: 'Allergenname, Quelle (Organismus) und Allergenmolekül trennen; aus Resonanz keine Allergiediagnose ableiten.',
-    sourceIds: ['who-iuis-allergen', 'ncbi-taxonomy', 'mesh'],
+    sourceIds: ['ncbi-taxonomy', 'mesh'],
   },
   {
     id: 'schlaf',
@@ -271,11 +271,11 @@ export const RESONANCE_TOPIC_GROUPS: ResonanceTopicGroup[] = [
   },
   {
     id: 'geschuetzte-systeme',
-    title: 'Geschützte Systeme (nur Referenz)',
-    description: 'Grabovoi-Zahlenreihen, Bruce-Copen-Raten und Aura-Soma sind geschützte Werke bzw. Marken einzelner Rechteinhaber.',
-    subareas: ['Grabovoi-Zahlenreihen', 'Bruce-Copen-Raten', 'Aura-Soma Equilibrium-Flaschen'],
-    semanticRule: 'Nur Nennung und Verlinkung; keine Inhalte, Tabellen oder Zahlenreihen übernehmen, solange keine schriftliche Erlaubnis vorliegt.',
-    sourceIds: ['grabovoi-ref', 'copen-ref', 'aurasoma-ref'],
+    title: 'Geschützte und rechtlich eingeschränkte Systeme (nur Referenz)',
+    description: 'Grabovoi-Zahlenreihen, Bruce-Copen-Raten, Frequenzwerte der Bioresonanz nach Paul Schmidt, Rife-Frequenzlisten und Aura-Soma: geschützte Werke, Marken oder heilmittelwerberechtlich heikle Zuordnungen.',
+    subareas: ['Grabovoi-Zahlenreihen', 'Bruce-Copen-Raten', 'Paul-Schmidt-Frequenzwerte', 'Rife-Frequenzlisten', 'Aura-Soma Equilibrium-Flaschen'],
+    semanticRule: 'Nur Nennung und Verlinkung; keine Inhalte, Tabellen, Raten oder Frequenzzuordnungen übernehmen, solange keine schriftliche Erlaubnis vorliegt.',
+    sourceIds: ['grabovoi-ref', 'copen-ref', 'paul-schmidt-ref', 'rife-ref', 'aurasoma-ref'],
     referenceOnly: true,
   },
   {
@@ -328,8 +328,8 @@ export const RESONANCE_TOPIC_GROUPS: ResonanceTopicGroup[] = [
     title: 'Heilöle & ätherische Öle',
     description: 'Ätherische Öle, fette Trägeröle und ihre Hauptinhaltsstoffe mit botanisch eindeutiger Stammpflanze.',
     subareas: ['Ätherische Öle', 'Fette Trägeröle', 'Hauptinhaltsstoffe (Chemotypen)', 'Stammpflanzen', 'Traditionelle Anwendungen'],
-    semanticRule: 'Öl, Stammpflanze, Chemotyp und Inhaltsstoff getrennt führen; Rezepturen und Texte aus Ratgeberbüchern (z. B. „Meine Ölfibel“) nicht übernehmen.',
-    sourceIds: ['wfo', 'chebi', 'pubchem', 'ema-hmpc', 'oelfibel-ref'],
+    semanticRule: 'Öl, Stammpflanze, Chemotyp und Inhaltsstoff getrennt führen; Rezepturen und Texte aus Ratgeberbüchern nicht übernehmen.',
+    sourceIds: ['wfo', 'chebi', 'pubchem'],
   },
   {
     id: 'pflanzen-wald',
@@ -463,18 +463,6 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     note: 'Fremdtexte, Fotos und Grafiken gesondert behandeln; keine Bilder pauschal übernehmen.',
   },
   {
-    id: 'ema-hmpc',
-    name: 'EMA / HMPC – EU Herbal Monographs',
-    provider: 'European Medicines Agency',
-    url: 'https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products/european-union-monographs-list-entries',
-    license: 'Dokumentabhängig; keine pauschale offene Datenbanklizenz',
-    status: 'restricted',
-    format: 'Behördliche Monografien und Listeneinträge, überwiegend PDF',
-    description: 'Pflanzliche Drogen, Pflanzenteile, Zubereitungen und regulatorische Einordnung.',
-    usage: 'Fachliche Gegenprüfung präziser phytotherapeutischer Begriffe.',
-    note: 'Vor jeder Textübernahme den Rechtevermerk des konkreten Dokuments prüfen; zunächst nur verlinken.',
-  },
-  {
     id: 'who-tcm',
     name: 'WHO – International Standard Terminologies on TCM',
     provider: 'World Health Organization, 2022',
@@ -571,18 +559,6 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     note: 'Datenlieferant und Lizenz je Feld prüfen; ChEBI und EPA sind für den Kernbestand rechtlich klarer.',
   },
   {
-    id: 'bach-centre',
-    name: 'The Bach Centre – The 38 Remedies',
-    provider: 'The Bach Centre',
-    url: 'https://bachcentre.com/en/remedies/the-38-remedies/',
-    license: 'Copyright; keine allgemeine offene Kataloglizenz festgestellt',
-    status: 'restricted',
-    format: 'Online-Referenz, kein offener Datendownload',
-    description: 'Systeminterne Benennungen und traditionelle emotionale Zuordnungen der Bach-Mittel.',
-    usage: 'Nur manuelle Gegenprüfung und Verlinkung; keine Texte oder Zuordnungstabellen kopieren.',
-    note: 'Frei lesbar bedeutet nicht frei übernehmbar; traditionelle Angaben nicht als medizinische Evidenz ausgeben.',
-  },
-  {
     id: 'clarke-archive',
     name: 'Clarke – A Dictionary of Practical Materia Medica',
     provider: 'John Henry Clarke / Internet Archive, Ausgabe 1900–1902',
@@ -629,18 +605,6 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     description: 'Standardisierte phänotypische Merkmale.',
     usage: 'Mit Attribution und Versionsangabe nutzbar.',
     note: 'Begriffe nicht verändert als HPO ausgeben.',
-  },
-  {
-    id: 'who-iuis-allergen',
-    name: 'WHO/IUIS Allergen Nomenclature',
-    provider: 'WHO/IUIS Allergen Nomenclature Sub-Committee',
-    url: 'https://www.allergen.org/',
-    license: 'Frei zugänglich; keine ausdrückliche offene Datenlizenz festgestellt',
-    status: 'restricted',
-    format: 'Online-Datenbank',
-    description: 'Offizielle Allergenbezeichnungen.',
-    usage: 'Allergennamen als Fakten referenzieren; Datenbank nicht spiegeln, bis Erlaubnis vorliegt.',
-    note: 'Nutzungserlaubnis beim Komitee anfragen.',
   },
   {
     id: 'bfs-emf',
@@ -753,14 +717,38 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
   {
     id: 'copen-ref',
     name: 'Bruce-Copen-Raten',
-    provider: 'Bruce Copen Laboratories / Rechtsnachfolger',
-    url: 'https://de.wikipedia.org/wiki/Radionik',
-    license: 'Urheberrechtlich geschützte Ratenbücher',
+    provider: 'Bruce Copen Laboratories GmbH & Co. KG',
+    url: 'https://copen.de/en/copen-ratesbook/',
+    license: 'Urheberrechtlich geschützte Ratenbücher; Unionsmarke „BRUCE COPEN LABORATORIES“',
     status: 'restricted',
-    format: 'Historische Ratenbücher',
-    description: 'Original-Ratenkataloge.',
-    usage: 'Nur Referenz; eigener V4-Algorithmus erzeugt Raten unabhängig.',
-    note: 'Originalkataloge nicht übernehmen.',
+    format: 'Ratenbücher und kostenpflichtige RatesBook-App',
+    description: 'Original-Ratenkataloge („Organs and Symptoms“, „Homoeopathic Rates Listing“, „Acupuncture Rates“).',
+    usage: 'Nur Referenz; der eigene Algorithmus berechnet Zahlenfolgen unabhängig und übernimmt keine Originalraten.',
+    note: 'Keine Originalraten übernehmen; eigene Rechenwerte nicht als „Copen-Raten“ ausgeben.',
+  },
+  {
+    id: 'paul-schmidt-ref',
+    name: 'Frequenzwerte der Bioresonanz nach Paul Schmidt',
+    provider: 'Rayonex Biomedical GmbH',
+    url: 'https://www.rayonex.de/ueber-uns/bioresonanz-nach-paul-schmidt/',
+    license: 'Herstellerkompendien urheber- und datenbankrechtlich geschützt; Marken „Rayonex“ und „Rayocomp“',
+    status: 'restricted',
+    format: 'Herstellerkompendium und Gerätesoftware, kein offener Datensatz',
+    description: 'Frequenzgrundwerte und Frequenzspektren des Herstellers.',
+    usage: 'Nur Referenz; keine Frequenzwerte oder Zuordnungen aus Herstellerunterlagen übernehmen.',
+    note: 'Schriftliche Lizenz des Herstellers nötig; eigene Werte nicht unter diesem Namen führen.',
+  },
+  {
+    id: 'rife-ref',
+    name: 'Rife-Frequenzlisten (CAFL und ähnliche Sammlungen)',
+    provider: 'Brian McInturff / Electroherbalism und weitere Sammler',
+    url: 'https://www.electroherbalism.com/Bioelectronics/FrequenciesandAnecdotes/',
+    license: 'Sammlung mit Copyright-Vermerk; vom Herausgeber als frei verwendbar bezeichnet, keine formale Lizenz',
+    status: 'restricted',
+    format: 'Webseiten und PDF',
+    description: 'Anekdotische Frequenzsammlungen der Nachfolgeszene, überwiegend nicht von Royal R. Rife selbst.',
+    usage: 'Nur Referenz als Technikgeschichte; keine Erreger- oder Krankheitszuordnungen übernehmen.',
+    note: 'Zuordnung „Frequenz wirkt gegen Erreger/Krankheit“ ist eine unbelegte Wirkaussage (§ 3 HWG).',
   },
   {
     id: 'aurasoma-ref',
@@ -774,19 +762,79 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     usage: 'Nur Referenz; Markenname nur beschreibend nennen.',
     note: 'Keine Flaschentexte, Nummern-Bedeutungen oder Bilder übernehmen.',
   },
+];
+
+export interface RateSystemLegalAssessment {
+  id: string;
+  title: string;
+  rightsHolder: string;
+  /** IDs der integrierten Systeme (Bestand), die von dieser Einordnung betroffen sind. */
+  builtInIds: string[];
+  findings: string[];
+  consequence: string;
+  references: { label: string; url: string }[];
+}
+
+/** Recherchestand, keine Rechtsberatung. Aktualisieren, wenn sich Rechteinhaber oder Registerstand ändern. */
+export const RATE_SYSTEM_LEGAL_ASSESSMENTS: RateSystemLegalAssessment[] = [
   {
-    id: 'oelfibel-ref',
-    name: 'Meine Ölfibel – Ätherische Öle für ein gesünderes Leben',
-    provider: 'Verlag / Autorin des Ratgebers',
-    url: 'https://de.wikipedia.org/wiki/%C3%84therisches_%C3%96l',
-    license: 'Urheberrechtlich geschütztes Buch',
-    status: 'restricted',
-    format: 'Buch, kein offener Datensatz',
-    description: 'Ratgeber zu ätherischen Ölen und Anwendungen.',
-    usage: 'Nur Referenz; Ölnamen als Fakten frei, Texte, Rezepturen und Tabellen nicht übernehmen.',
-    note: 'Für Übernahme von Inhalten ist eine schriftliche Lizenz des Verlags nötig.',
+    id: 'paul-schmidt',
+    title: 'Paul-Schmidt-Frequenzen',
+    rightsHolder: 'Rayonex Biomedical GmbH, Lennestadt',
+    builtInIds: ['frequenz-paulSchmidt'],
+    findings: [
+      'Paul Schmidt starb 1994; seine Schriften sind bis Ende 2064 urheberrechtlich geschützt.',
+      'Der Hersteller pflegt die Frequenzspektren laufend (nach eigener Angabe über 3.600); eine solche Sammlung kann zusätzlich als Datenbank geschützt sein (§§ 87a ff. UrhG).',
+      '„Rayonex“ und „Rayocomp“ sind eingetragene Marken, unter anderem für Bioresonanzgeräte und Therapieleistungen.',
+      'Einzelne Zahlenwerte sind als solche nicht schutzfähig, wohl aber die Übernahme wesentlicher Teile einer Sammlung.',
+      'Die eingebaute Liste ist laut Dateikommentar „basierend auf dem Bioresonanz-Kompendium“; ein Herkunftsnachweis je Eintrag liegt nicht vor.',
+    ],
+    consequence: 'Nicht weitergeben, nicht exportieren und nicht unter den Namen „Paul Schmidt“ oder „Rayonex“ anbieten, solange keine schriftliche Erlaubnis des Herstellers vorliegt.',
+    references: [
+      { label: 'Rayonex: Bioresonanz nach Paul Schmidt', url: 'https://www.rayonex.de/ueber-uns/bioresonanz-nach-paul-schmidt/' },
+      { label: 'Unionsmarke Rayocomp (Nr. 004868956)', url: 'https://www.trademarkelite.com/europe/trademark/trademark-detail/004868956/Rayocomp' },
+    ],
+  },
+  {
+    id: 'rife',
+    title: 'Rife-Frequenzen',
+    rightsHolder: 'Kein einzelner Rechteinhaber; Sammlungen einzelner Herausgeber',
+    builtInIds: ['frequenz-rife'],
+    findings: [
+      'Royal R. Rife starb 1971; seine eigenen Schriften sind bis Ende 2041 geschützt, historische Patente sind abgelaufen.',
+      'Die heute verbreiteten Listen im Hörfrequenzbereich stammen überwiegend aus den 1950er-Jahren und späteren Sammlungen, nicht aus Rifes ursprünglichen Angaben.',
+      'Die verbreitetste Sammlung (CAFL) trägt einen Copyright-Vermerk; der Herausgeber nennt sie frei verwendbar, eine formale Lizenz gibt es nicht.',
+      'Das Hauptrisiko ist nicht das Urheberrecht, sondern die Aussage selbst: „Frequenz gegen Erreger oder Krankheit“ ist eine wissenschaftlich nicht belegte Wirkaussage und in der Werbung irreführend (§ 3 HWG, § 5 UWG).',
+      'Software, die Frequenzen einem Krankheitsbild zur Behandlung zuordnet, kann als Medizinprodukt gelten (EU-Verordnung 2017/745).',
+    ],
+    consequence: 'Nur intern und ohne Wirkaussage verwenden; nicht als Heil- oder Erregerfrequenz bezeichnen, nicht weitergeben und nicht bewerben.',
+    references: [
+      { label: 'Electroherbalism: Frequenzlisten und Herkunft', url: 'https://www.electroherbalism.com/Bioelectronics/FrequenciesandAnecdotes/' },
+      { label: 'LG München I, 11.04.2016 – 4 HK O 11063/13, bestätigt durch OLG München 29 U 1893/16 (Bioresonanz-Werbung)', url: 'https://dejure.org/dienste/vernetzung/rechtsprechung?Aktenzeichen=4+HKO+11063%2F13&Datum=11.04.2016&Gericht=LG+M%C3%BCnchen+I' },
+    ],
+  },
+  {
+    id: 'copen',
+    title: 'Copen-Raten',
+    rightsHolder: 'Bruce Copen Laboratories GmbH & Co. KG, Krailling',
+    builtInIds: [],
+    findings: [
+      'Bruce Copen starb 1998; seine Ratenbücher sind bis Ende 2068 geschützt und tragen den Vermerk „World Copyright Reserved – Reproduction prohibited“.',
+      'Der Rechtsnachfolger vertreibt die rund 12.000 klassischen und über 60.000 digitalen Raten weiterhin kostenpflichtig.',
+      '„BRUCE COPEN LABORATORIES“ ist als Unionsmarke eingetragen (Nr. 006741755).',
+      'Diese App enthält keine Raten aus den Büchern: Die Zahlenfolgen werden mit einem eigenen Rechenverfahren aus dem Wort berechnet.',
+      'Deshalb besteht kein Kopierrisiko, wohl aber ein Bezeichnungsrisiko: Eigene Rechenwerte als „Copen-Rate“ auszugeben kann über die Herkunft täuschen (§ 5 UWG) und die Marke berühren.',
+    ],
+    consequence: 'Keine Originalraten übernehmen. Für eine Weitergabe an Dritte das eigene Verfahren neutral benennen und klarstellen, dass keine Verbindung zu Bruce Copen Laboratories besteht.',
+    references: [
+      { label: 'Bruce Copen Laboratories: RatesBook', url: 'https://copen.de/en/copen-ratesbook/' },
+      { label: 'Unionsmarke BRUCE COPEN LABORATORIES (Nr. 006741755)', url: 'https://www.trademarkelite.com/europe/trademark/trademark-detail/006741755/BRUCE-COPEN-LABORATORIES' },
+    ],
   },
 ];
+
+export const getBuiltInLegalAssessment = (builtInId: string) =>
+  RATE_SYSTEM_LEGAL_ASSESSMENTS.find((assessment) => assessment.builtInIds.includes(builtInId));
 
 export const RESEARCH_STATUS_LABELS: Record<ResearchSourceStatus, string> = {
   open: 'Frei / CC0',

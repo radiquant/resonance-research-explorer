@@ -32,7 +32,9 @@ import { ANATOMY_DATABASES, getEntriesForDatabase } from '@/utils/anatomyDatabas
 import { FREQUENCY_DATABASES, getEntriesForFrequencyDatabase } from '@/utils/frequencyDatabases';
 import { getMeridianStats, getTotalPointCount } from '@/utils/meridianPointsDatabase';
 import {
+  getBuiltInLegalAssessment,
   getResearchSource,
+  RATE_SYSTEM_LEGAL_ASSESSMENTS,
   RESEARCH_REVIEW_DATE,
   RESEARCH_SOURCES,
   RESEARCH_STATUS_LABELS,
@@ -396,7 +398,44 @@ const ResonanceDatabasesPage = () => {
                     <CardContent className="p-4">
                       <p className="font-medium">{database.name}</p>
                       <p className="mt-1 text-sm text-muted-foreground">{database.category}</p>
-                      <Badge variant="outline" className="mt-3">{formatNumber(database.entryCount)} Einträge</Badge>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <Badge variant="outline">{formatNumber(database.entryCount)} Einträge</Badge>
+                        {getBuiltInLegalAssessment(database.id) && <Badge variant="destructive">Rechtlich eingeschränkt – nicht weitergeben</Badge>}
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </section>
+
+            <Separator />
+
+            <section className="space-y-4" aria-labelledby="rechtslage-ratensysteme">
+              <div>
+                <h2 id="rechtslage-ratensysteme" className="text-2xl font-semibold">Rechtslage: Paul Schmidt, Rife und Copen</h2>
+                <p className="text-muted-foreground">Recherchestand {RESEARCH_REVIEW_DATE}. Dies ist eine sorgfältige Einordnung, keine Rechtsberatung; vor einer Weitergabe an Dritte bitte anwaltlich bestätigen lassen.</p>
+              </div>
+              <div className="grid gap-4 lg:grid-cols-3">
+                {RATE_SYSTEM_LEGAL_ASSESSMENTS.map((assessment) => (
+                  <Card key={assessment.id} data-testid={`rechtslage-${assessment.id}`} className="flex flex-col border-destructive/30">
+                    <CardHeader>
+                      <CardTitle className="text-lg">{assessment.title}</CardTitle>
+                      <CardDescription>Rechteinhaber: {assessment.rightsHolder}</CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex flex-1 flex-col gap-4 text-sm">
+                      <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
+                        {assessment.findings.map((finding) => <li key={finding}>{finding}</li>)}
+                      </ul>
+                      <div className="rounded-md bg-destructive/10 p-3">
+                        <span className="font-medium">Folge für diese App: </span>{assessment.consequence}
+                      </div>
+                      <div className="mt-auto flex flex-col gap-1">
+                        {assessment.references.map((reference) => (
+                          <a key={reference.url} href={reference.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-primary hover:underline">
+                            {reference.label}<ExternalLink className="h-3 w-3 shrink-0" />
+                          </a>
+                        ))}
+                      </div>
                     </CardContent>
                   </Card>
                 ))}

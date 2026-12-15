@@ -29,6 +29,13 @@
       "when": 1797285430955,
       "tag": "0003_create_source_license_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797361689454,
+      "tag": "0004_exclude_word_databases_from_encyclopedia",
+      "breakpoints": true
     }
   ]
 }
