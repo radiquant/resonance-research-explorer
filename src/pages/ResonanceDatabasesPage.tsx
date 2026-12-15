@@ -336,7 +336,7 @@ const ResonanceDatabasesPage = () => {
                 ['open', 'Frei / CC0'],
                 ['attribution', 'Namensnennung'],
                 ['sharealike', 'ShareAlike'],
-                ['restricted', 'Eingeschränkt'],
+                ['restricted', 'Nicht geklärt'],
               ].map(([value, label]) => (
                 <Button key={value} type="button" size="sm" variant={rights === value ? 'default' : 'outline'} onClick={() => updateParams({ rights: value === 'all' ? null : value })}>
                   {label}
@@ -375,7 +375,7 @@ const ResonanceDatabasesPage = () => {
 
             <Card className="bg-muted/40">
               <CardContent className="p-5 text-sm text-muted-foreground">
-                <strong className="text-foreground">Noch nicht importiert:</strong> Dieser Katalog ist die fachliche und rechtliche Vorauswahl. „Eingeschränkt“ bedeutet insbesondere: nur Referenz, dokumentweise Prüfung oder keine kommerzielle Nutzung ohne Erlaubnis. Proprietäre Raten, Herstellerlisten und moderne Heilstein- oder Essenztexte werden nicht kopiert.
+                <strong className="text-foreground">Noch nicht importiert:</strong> Dieser Katalog ist die fachliche und rechtliche Vorauswahl. „Nicht geklärt“ bedeutet: bisher nicht erlaubt oder rechtlich offen. Solche Quellen bleiben gesperrt, bis die Rechtslage ermittelt ist oder eine schriftliche Lizenz vorliegt. Proprietäre Raten, Herstellerlisten und moderne Heilstein- oder Essenztexte werden nicht kopiert.
               </CardContent>
             </Card>
           </TabsContent>
@@ -400,7 +400,7 @@ const ResonanceDatabasesPage = () => {
                       <p className="mt-1 text-sm text-muted-foreground">{database.category}</p>
                       <div className="mt-3 flex flex-wrap gap-2">
                         <Badge variant="outline">{formatNumber(database.entryCount)} Einträge</Badge>
-                        {getBuiltInLegalAssessment(database.id) && <Badge variant="destructive">Rechtlich eingeschränkt – nicht weitergeben</Badge>}
+                        {getBuiltInLegalAssessment(database.id) && <Badge variant="destructive">Rechtlich nicht geklärt – nicht weitergeben</Badge>}
                       </div>
                     </CardContent>
                   </Card>

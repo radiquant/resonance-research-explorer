@@ -26,7 +26,7 @@ describe('resonanceResearchCatalog', () => {
     }
   });
 
-  it('führt Paul Schmidt, Rife und Copen nur als eingeschränkte Referenz', () => {
+  it('führt Paul Schmidt, Rife und Copen nur als nicht geklärte Referenz', () => {
     for (const id of ['paul-schmidt-ref', 'rife-ref', 'copen-ref']) {
       expect(getResearchSource(id)?.status).toBe('restricted');
     }

@@ -14,9 +14,9 @@ type Review = Tables<'source_license_reviews'>;
 const VERDICT: Record<string, { label: string; variant: 'default' | 'secondary' | 'destructive'; icon: typeof ShieldCheck }> = {
   free: { label: 'Frei nutzbar', variant: 'default', icon: ShieldCheck },
   conditions: { label: 'Mit Auflagen', variant: 'secondary', icon: ShieldQuestion },
-  blocked: { label: 'Gesperrt', variant: 'destructive', icon: ShieldAlert },
+  blocked: { label: 'Nicht geklärt', variant: 'destructive', icon: ShieldAlert },
 };
-const MANUAL: Record<string, string> = { pending: 'Freigabe offen', approved: 'Manuell freigegeben', rejected: 'Manuell abgelehnt' };
+const MANUAL: Record<string, string> = { pending: 'Freigabe offen (nicht geklärt)', approved: 'Manuell freigegeben', rejected: 'Manuell abgelehnt' };
 
 const asList = (value: unknown) => (Array.isArray(value) ? value.map(String) : []);
 
@@ -108,7 +108,7 @@ const LicenseGuardPanel = () => {
         <CardContent className="flex flex-wrap items-center gap-3">
           <Badge>Frei: {counts.free}</Badge>
           <Badge variant="secondary">Mit Auflagen: {counts.conditions}</Badge>
-          <Badge variant="destructive">Gesperrt: {counts.blocked}</Badge>
+          <Badge variant="destructive">Nicht geklärt: {counts.blocked}</Badge>
           <Badge variant="outline">Ungeprüft: {unchecked}</Badge>
           <div className="ml-auto flex gap-2">
             <Button onClick={runAll} disabled={batch || !!running || unchecked === 0}>

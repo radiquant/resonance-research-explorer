@@ -660,7 +660,7 @@ export const RESEARCH_SOURCES: ResearchSource[] = [
     provider: 'Google Patents / DPMAregister',
     url: 'https://patents.google.com/',
     license: 'US-Patentschriften gemeinfrei; europäische Altpatente nach Ablauf frei',
-    status: 'open',
+    status: 'restricted',
     format: 'PDF und Metadaten',
     description: 'Originaldokumente der Frequenzpioniere.',
     usage: 'Patentnummer, Titel und Beschreibung frei zitierbar.',
@@ -840,7 +840,8 @@ export const RESEARCH_STATUS_LABELS: Record<ResearchSourceStatus, string> = {
   open: 'Frei / CC0',
   attribution: 'Namensnennung',
   sharealike: 'ShareAlike',
-  restricted: 'Eingeschränkt',
+  // „Nicht geklärt“: nicht erlaubt oder offen, bis Rechtslage ermittelt ist oder eine Lizenz vorliegt.
+  restricted: 'Nicht geklärt',
 };
 
 export const getResearchSource = (id: string) => RESEARCH_SOURCES.find((source) => source.id === id);
